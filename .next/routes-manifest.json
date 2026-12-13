@@ -31,6 +31,14 @@
       "namedRegex": "^/api/auth/(?<nxtPall>.+?)(?:/)?$"
     },
     {
+      "page": "/api/files/[fileId]",
+      "regex": "^/api/files/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPfileId": "nxtPfileId"
+      },
+      "namedRegex": "^/api/files/(?<nxtPfileId>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/files/[fileId]/callback",
       "regex": "^/api/files/([^/]+?)/callback(?:/)?$",
       "routeKeys": {
@@ -45,6 +53,14 @@
         "nxtPfileId": "nxtPfileId"
       },
       "namedRegex": "^/api/files/(?<nxtPfileId>[^/]+?)/download(?:/)?$"
+    },
+    {
+      "page": "/api/files/[fileId]/share",
+      "regex": "^/api/files/([^/]+?)/share(?:/)?$",
+      "routeKeys": {
+        "nxtPfileId": "nxtPfileId"
+      },
+      "namedRegex": "^/api/files/(?<nxtPfileId>[^/]+?)/share(?:/)?$"
     },
     {
       "page": "/f/[fileId]",

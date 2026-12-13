@@ -5,6 +5,8 @@
   "/api/editor-config/route": "/api/editor-config",
   "/api/files/[fileId]/callback/route": "/api/files/[fileId]/callback",
   "/api/files/[fileId]/download/route": "/api/files/[fileId]/download",
+  "/api/files/[fileId]/route": "/api/files/[fileId]",
+  "/api/files/[fileId]/share/route": "/api/files/[fileId]/share",
   "/api/files/route": "/api/files",
   "/api/files/upload/route": "/api/files/upload",
   "/f/[fileId]/page": "/f/[fileId]",

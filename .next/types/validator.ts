@@ -143,6 +143,26 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/api/files/[fileId]/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/files/[fileId]">> = Specific
+  const handler = {} as typeof import("../../app/api/files/[fileId]/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/api/files/[fileId]/share/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/files/[fileId]/share">> = Specific
+  const handler = {} as typeof import("../../app/api/files/[fileId]/share/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/api/files/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/files">> = Specific

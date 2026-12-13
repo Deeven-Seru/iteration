@@ -13,7 +13,11 @@ export async function POST(req: Request) {
   if (!fileId) return NextResponse.json({ error: 'fileId required' }, { status: 400 });
 
   const db = await getDb();
-  const file = await db.collection('files').findOne({ fileId, ownerId: session.user.id });
+  const file = await db.collection('files').findOne({
+    fileId,
+    deleted: { $ne: true },
+    $or: [{ ownerId: session.user.id }, { sharedWith: session.user.email.toLowerCase() }],
+  });
   if (!file) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
   const appUrl = (process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');

@@ -12,7 +12,10 @@ export async function GET() {
   const db = await getDb();
   const files = await db
     .collection('files')
-    .find({ ownerId: session.user.id, deleted: { $ne: true } })
+    .find({
+      deleted: { $ne: true },
+      $or: [{ ownerId: session.user.id }, { sharedWith: session.user.email.toLowerCase() }],
+    })
     .sort({ updatedAt: -1 })
     .toArray();
   return NextResponse.json({ files });

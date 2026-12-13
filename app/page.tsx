@@ -54,6 +54,37 @@ export default function Dashboard() {
     } finally { setBusy(false); }
   }
 
+  async function renameFile(e: React.MouseEvent, file: FileItem) {
+    e.stopPropagation();
+    const next = prompt('New file name:', file.name);
+    if (!next || next.trim() === file.name) return;
+    await fetch(`/api/files/${file.fileId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: next.trim() }),
+    });
+    load();
+  }
+
+  async function shareFile(e: React.MouseEvent, file: FileItem) {
+    e.stopPropagation();
+    const email = prompt(`Share "${file.name}" with email:`);
+    if (!email) return;
+    const res = await fetch(`/api/files/${file.fileId}/share`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    if (res.ok) alert(`Shared with ${email}`);
+  }
+
+  async function deleteFile(e: React.MouseEvent, file: FileItem) {
+    e.stopPropagation();
+    if (!confirm(`Delete "${file.name}"?`)) return;
+    await fetch(`/api/files/${file.fileId}`, { method: 'DELETE' });
+    load();
+  }
+
   if (!session?.user) return null;
 
   const filtered = files.filter((f) => f.name.toLowerCase().includes(search.toLowerCase()));
@@ -81,13 +112,18 @@ export default function Dashboard() {
         <main className="oo-content">
           <h1 style={{ marginTop: 0 }}>Documents</h1>
           <table className="oo-table">
-            <thead><tr><th>Name</th><th>Version</th><th>Modified</th></tr></thead>
+            <thead><tr><th>Name</th><th>Version</th><th>Modified</th><th style={{ textAlign: 'right' }}>Actions</th></tr></thead>
             <tbody>
               {filtered.map((f) => (
                 <tr key={f.fileId} onClick={() => router.push(`/f/${f.fileId}`)}>
                   <td><strong>{f.name}</strong></td>
                   <td>v{f.version}</td>
                   <td>{new Date(f.updatedAt).toLocaleDateString()}</td>
+                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                    <button className="btn-ghost" style={{ padding: '4px 9px', marginRight: 6 }} onClick={(e) => renameFile(e, f)}>Rename</button>
+                    <button className="btn-ghost" style={{ padding: '4px 9px', marginRight: 6 }} onClick={(e) => shareFile(e, f)}>Share</button>
+                    <button className="btn-ghost" style={{ padding: '4px 9px', color: '#ff8a8a' }} onClick={(e) => deleteFile(e, f)}>Delete</button>
+                  </td>
                 </tr>
               ))}
             </tbody>
