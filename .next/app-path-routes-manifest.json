@@ -1,0 +1,13 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/auth/[...all]/route": "/api/auth/[...all]",
+  "/api/editor-config/route": "/api/editor-config",
+  "/api/files/[fileId]/callback/route": "/api/files/[fileId]/callback",
+  "/api/files/[fileId]/download/route": "/api/files/[fileId]/download",
+  "/api/files/route": "/api/files",
+  "/api/files/upload/route": "/api/files/upload",
+  "/f/[fileId]/page": "/f/[fileId]",
+  "/page": "/",
+  "/sign-in/page": "/sign-in"
+}

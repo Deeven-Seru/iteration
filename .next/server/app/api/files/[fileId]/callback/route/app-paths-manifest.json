@@ -1,0 +1,3 @@
+{
+  "/api/files/[fileId]/callback/route": "app/api/files/[fileId]/callback/route.js"
+}

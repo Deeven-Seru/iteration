@@ -1,0 +1,13 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/auth/[...all]/route": "app/api/auth/[...all]/route.js",
+  "/api/editor-config/route": "app/api/editor-config/route.js",
+  "/api/files/[fileId]/callback/route": "app/api/files/[fileId]/callback/route.js",
+  "/api/files/[fileId]/download/route": "app/api/files/[fileId]/download/route.js",
+  "/api/files/route": "app/api/files/route.js",
+  "/api/files/upload/route": "app/api/files/upload/route.js",
+  "/f/[fileId]/page": "app/f/[fileId]/page.js",
+  "/page": "app/page.js",
+  "/sign-in/page": "app/sign-in/page.js"
+}
