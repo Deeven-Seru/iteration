@@ -33,10 +33,16 @@ export async function POST(req: Request) {
       user: { id: session.user.id, name: session.user.email },
       customization: {
         uiTheme: 'theme-dark',
+        about: false,
         customer: {
           name: 'Iteration',
           info: 'Iteration Office Suite',
           www: appUrl,
+        },
+        logo: {
+          image: `${appUrl}/favicon.ico`,
+          imageDark: `${appUrl}/favicon.ico`,
+          url: appUrl,
         },
         compactHeader: true,
         feedback: false,
