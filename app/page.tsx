@@ -56,8 +56,11 @@ export default function Dashboard() {
 
   async function renameFile(e: React.MouseEvent, file: FileItem) {
     e.stopPropagation();
-    const next = prompt('New file name:', file.name);
-    if (!next || next.trim() === file.name) return;
+    const dot = file.name.lastIndexOf('.');
+    const base = dot > 0 ? file.name.slice(0, dot) : file.name;
+    const ext = dot > 0 ? file.name.slice(dot) : '';
+    const next = prompt(`New file name (${ext} extension locked):`, base);
+    if (!next || !next.trim() || next.trim() === base) return;
     await fetch(`/api/files/${file.fileId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
